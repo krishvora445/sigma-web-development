@@ -1,0 +1,124 @@
+:root {
+    --bg-color: #1a1a2e;
+    --card-bg: #16222A;
+    --primary-accent: #00f2ea;
+    --secondary-accent: #ff4081;
+    --text-color: #e0e0e0;
+    --gradient-text: linear-gradient(45deg, var(--primary-accent), var(--secondary-accent));
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+}
+
+.generator-card {
+    background: var(--card-bg);
+    width: 90vw;
+    max-width: 500px;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 0 50px rgba(0, 242, 234, 0.15);
+    border: 2px solid var(--primary-accent);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    animation: fadeIn 1s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.card-header p {
+    font-size: 1rem;
+    color: #a0a0a0;
+    margin-top: 0.5rem;
+}
+
+#nameDisplay {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--text-color);
+    padding: 1.5rem;
+    background: #0f1922;
+    border-radius: 10px;
+    min-height: 80px;
+    display: grid;
+    place-items: center;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Animation for the text appearing */
+.reveal-text {
+    animation: reveal 0.5s ease-out;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+        letter-spacing: -2px;
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+        letter-spacing: 0px;
+    }
+}
+
+#generateBtn {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: var(--bg-color);
+    background: var(--gradient-text);
+    box-shadow: 0 5px 20px rgba(255, 64, 129, 0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+#generateBtn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 242, 234, 0.4);
+}
+
+#generateBtn:active {
+    transform: translateY(0) scale(0.98);
+}

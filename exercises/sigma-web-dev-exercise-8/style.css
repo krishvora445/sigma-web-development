@@ -1,0 +1,119 @@
+/* --- General Setup --- */
+body {
+    margin: 0;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    background: #1a1a2e;
+}
+
+/* --- The Scene Container --- */
+.scene {
+    position: relative;
+    width: 90vw;
+    max-width: 800px;
+    height: 70vh;
+    max-height: 500px;
+    background: linear-gradient(#16222A, #3A6073);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+/* --- The Floor --- */
+.floor {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 20px;
+    background: #2c3e50;
+    border-top: 3px solid #1c2833;
+}
+
+/* --- The Bouncing Ball --- */
+.ball {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    bottom: 20px;
+    left: 0; /* Starting position for moveX */
+    background: radial-gradient(circle at 35% 35%, #ff8a00, #e52e71);
+    border-radius: 50%;
+
+    animation:
+        moveX 4s linear infinite,
+        bounceAndSquash 1.5s infinite;
+}
+
+/* --- The Shadow --- */
+.shadow {
+    position: absolute;
+    width: 70px;
+    height: 15px;
+    bottom: 5px;
+    left: 0; /* Starting position for shadowX */
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    filter: blur(5px);
+
+    animation:
+        shadowX 4s linear infinite,
+        shadowFade 1.5s infinite;
+}
+
+/* --- KEYFRAME ANIMATIONS --- */
+
+/* 1. Horizontal movement for ball and shadow */
+@keyframes moveX {
+    from {
+        left: 30px;
+    }
+    to {
+        left: calc(100% - 90px);
+    }
+}
+
+@keyframes shadowX {
+    from {
+        left: 25px;
+    }
+    to {
+        left: calc(100% - 95px);
+    }
+}
+
+/* 2. COMBINED vertical bounce and squash animation for the ball */
+@keyframes bounceAndSquash {
+    0% {
+        transform: translateY(0) scale(1, 1);
+        /* MODIFIED: Changed from a custom bezier to 'ease' for a slower start */
+        animation-timing-function: ease;
+    }
+    2% {
+        transform: translateY(0) scale(1.2, 0.8); /* Squashes on impact */
+    }
+    50% {
+        transform: translateY(-250px) scale(1, 1); /* Peak of bounce */
+        animation-timing-function: ease-in; /* This controls the fall, making it accelerate down */
+    }
+    98% {
+        transform: translateY(0) scale(1.2, 0.8); /* Squashes on landing */
+    }
+    100% {
+        transform: translateY(0) scale(1, 1);
+    }
+}
+
+/* 3. Shadow size and fade animation */
+@keyframes shadowFade {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+        animation-timing-function: cubic-bezier(0.5, 0.05, 1, 0.5);
+    }
+    50% {
+        transform: scale(1.8);
+        opacity: 0.3;
+        animation-timing-function: ease-out;
+    }
+}
